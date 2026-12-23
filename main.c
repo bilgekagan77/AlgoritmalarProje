@@ -34,8 +34,8 @@ int main(void) {
 
     while (fscanf(giris, "%15s %255s", kptr->ip, kptr->url) == 2) {
         toplamKayit++;
-
-        if (yasakliMi(kptr->url, kelimeler, 5)) {
+        int sonuc = yasakliMi(kptr->url, kelimeler, 5);
+        if (sonuc==1) {
             fprintf(cikis, "%s\n", kptr->ip);
             printf("[TESPIT] %-15s -> %s\n", kptr->ip, kptr->url);
             tespitSayisi++;
