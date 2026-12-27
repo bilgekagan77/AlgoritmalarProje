@@ -27,15 +27,15 @@ int main(void) {
 
     Kayit kayit1;
     Kayit *kptr = &kayit1;
-    const char *kelimeler[5] = {"oyun", "game", "play", "kumar", "bahis"};
+    const char *kelimeler[5] = {"oyun", "game", "play", "kumar", "bahis"}; //Yasaklı kelimeler dizisi
 
     int toplamKayit = 0;
     int tespitSayisi = 0;
-
+    
     while (fscanf(giris, "%15s %255s", kptr->ip, kptr->url) == 2) {
         toplamKayit++;
         int sonuc = yasakliMi(kptr->url, kelimeler, 5);
-        if (sonuc==1) {
+        if (sonuc == 1) {
             fprintf(cikis, "%s\n", kptr->ip);
             printf("[TESPİT] %-15s -> %s\n", kptr->ip, kptr->url);
             tespitSayisi++;
